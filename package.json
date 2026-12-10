@@ -1,0 +1,42 @@
+{
+  "name": "@removezero/mcp-server",
+  "mcpName": "io.github.removezero-ai/removezero-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server and CLI for RemoveZero background removal API (30 free full-res images/month across web tools, Batch, and API; e-commerce presets, POD defringe, 2D EDT outline, and 4x6 print sheets).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://removezero.com/api-docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RemoveZero-AI/removezero-mcp-server.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "removezero",
+    "background-removal",
+    "cli",
+    "cursor",
+    "claude-code",
+    "ecommerce",
+    "pod"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./src/index.mjs",
+  "bin": {
+    "removezero-mcp": "./bin/cli.mjs",
+    "removezero": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/cli.mjs mcp",
+    "test": "node --check ./src/index.mjs && node --check ./bin/cli.mjs"
+  }
+}
