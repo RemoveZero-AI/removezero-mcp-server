@@ -12,7 +12,7 @@ function getConfig(overrides = {}) {
   const apiKey = overrides.apiKey || process.env.REMOVEZERO_API_KEY || "";
   const baseUrl = (overrides.baseUrl || process.env.REMOVEZERO_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
   if (!apiKey) {
-    throw new Error("REMOVEZERO_API_KEY is required. Create an API key at https://removezero.com/account/api-keys (docs: https://removezero.com/api-docs)");
+    throw new Error("REMOVEZERO_API_KEY is required. Create an API key at https://removezero.com/account/api-tokens (docs: https://removezero.com/api-docs)");
   }
   return { apiKey, baseUrl };
 }
@@ -219,7 +219,7 @@ export async function runCli(argv) {
     return;
   }
   if (cmd === "-h" || cmd === "--help" || cmd === "help") {
-    process.stdout.write("Usage:\n  removezero mcp\n  removezero quota\n  removezero cut <input> [-o <out>] [--preset <name>] [--format png|webp|jpeg] [--background <#hex|transparent>] [--defringe 0..3] [--clear-faint] [--outline-width 0..24] [--outline-color <#hex>] [--print-sheet 4x6_300dpi]\n");
+    process.stdout.write("Usage:\n  npx -y github:RemoveZero-AI/removezero-mcp-server mcp\n  npx -y github:RemoveZero-AI/removezero-mcp-server quota\n  npx -y github:RemoveZero-AI/removezero-mcp-server cut <input> [-o <out>] [--preset <name>] [--format png|webp|jpeg] [--background <#hex|transparent>] [--defringe 0..3] [--clear-faint] [--outline-width 0..24] [--outline-color <#hex>] [--print-sheet 4x6_300dpi]\n\nSet REMOVEZERO_API_KEY from https://removezero.com/account/api-tokens\n");
     return;
   }
   if (cmd === "quota") {
