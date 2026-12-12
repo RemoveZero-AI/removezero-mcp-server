@@ -4,7 +4,7 @@
 
 Zero-dependency **Model Context Protocol (MCP) server + CLI** for the [RemoveZero](https://removezero.com) Background Removal API.
 
-- **Unified Account Access**: Create an API key from an email-verified account at `https://removezero.com/account/api-keys` to share your allowance across single-image web tools, Batch, and the server-side REST API (original resolution, transparent PNG/WebP or solid color backgrounds, no watermark; see current plans at [removezero.com/pricing](https://removezero.com/pricing)).
+- **Unified Account Access**: Create an API key from an email-verified account at `https://removezero.com/account/api-tokens` to share your allowance across single-image web tools, Batch, and the server-side REST API (original resolution, transparent PNG/WebP or solid color backgrounds, no watermark; see current plans at [removezero.com/pricing](https://removezero.com/pricing)).
 - **Built-in post-processing without extra image charges**: E-commerce and ID/passport `preset` shortcuts, POD edge `defringe`, anti-aliased 2D EDT sticker `outline`, and `4x6_300dpi` passport print sheets.
 - **Zero runtime dependencies**: Pure Node.js 20+ (`fetch` + `stdio` JSON-RPC 2.0).
 
@@ -14,7 +14,7 @@ Inspect tools, maintenance status, and test this server online via MCP Inspector
 
 ---
 
-## 1. Quick Setup for Vibe Coding
+## 1. Quick Setup for Vibe Coding (Runs Directly via GitHub — Zero npm Setup Required)
 
 ### Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
 
@@ -23,7 +23,7 @@ Inspect tools, maintenance status, and test this server online via MCP Inspector
   "mcpServers": {
     "removezero": {
       "command": "npx",
-      "args": ["-y", "@removezero/mcp-server"],
+      "args": ["-y", "github:RemoveZero-AI/removezero-mcp-server"],
       "env": {
         "REMOVEZERO_API_KEY": "rz_live_your_api_key_here"
       }
@@ -37,8 +37,12 @@ Inspect tools, maintenance status, and test this server online via MCP Inspector
 ```bash
 claude mcp add removezero \
   -e REMOVEZERO_API_KEY=rz_live_your_api_key_here \
-  -- npx -y @removezero/mcp-server
+  -- npx -y github:RemoveZero-AI/removezero-mcp-server
 ```
+
+### Windsurf / Generic MCP Clients
+
+Use command `npx` with args `["-y", "github:RemoveZero-AI/removezero-mcp-server"]` and environment variable `REMOVEZERO_API_KEY` (get your key at `https://removezero.com/account/api-tokens`).
 
 ---
 
@@ -58,19 +62,19 @@ claude mcp add removezero \
 export REMOVEZERO_API_KEY="rz_live_your_api_key_here"
 
 # Check remaining quota
-npx -y @removezero/mcp-server quota
+npx -y github:RemoveZero-AI/removezero-mcp-server quota
 
 # Amazon pure white 2000x2000 JPEG (85% subject fit)
-npx -y @removezero/mcp-server cut product.jpg --preset amazon -o amazon-main.jpg
+npx -y github:RemoveZero-AI/removezero-mcp-server cut product.jpg --preset amazon -o amazon-main.jpg
 
 # POD t-shirt transparent PNG with 2px defringe + faint dust cleanup
-npx -y @removezero/mcp-server cut graphic.png --defringe 2 --clear-faint -o pod-ready.png
+npx -y github:RemoveZero-AI/removezero-mcp-server cut graphic.png --defringe 2 --clear-faint -o pod-ready.png
 
 # Die-cut sticker with 10px white outline
-npx -y @removezero/mcp-server cut mascot.png --outline-width 10 --outline-color "#ffffff" -o sticker.png
+npx -y github:RemoveZero-AI/removezero-mcp-server cut mascot.png --outline-width 10 --outline-color "#ffffff" -o sticker.png
 
 # US Passport 2x2" tiled on a 4x6 300DPI print sheet (6 photos)
-npx -y @removezero/mcp-server cut portrait.jpg --preset us_passport --print-sheet 4x6_300dpi -o passport-sheet.jpg
+npx -y github:RemoveZero-AI/removezero-mcp-server cut portrait.jpg --preset us_passport --print-sheet 4x6_300dpi -o passport-sheet.jpg
 ```
 
 ---
