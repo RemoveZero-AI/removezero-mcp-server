@@ -81,6 +81,7 @@ Canonical API docs: `https://removezero.com/api-docs` | OpenAPI 3.1: `https://re
 
 - **Endpoints**:
   - `POST https://removezero.com/api/v1/remove-background` (sync by default; add `Prefer: respond-async` for async `202 Accepted`)
+  - `POST https://removezero.com/v1.0/removebg` (drop-in `remove.bg` v1.0 compatible REST endpoint accepting `X-Api-Key` and `multipart/form-data` `image_file`, `image_file_b64`, or `image_url`, returning raw PNG/JPEG/WebP binary by default or JSON with `Accept: application/json`)
   - `GET https://removezero.com/api/v1/requests/{id}` (poll async jobs)
   - `GET https://removezero.com/api/v1/quota` (check current plan, remaining quota, and reset timestamp)
 - **Required `POST` Headers** (server-side only; browser `Origin` requests return `403 ORIGIN_DENIED`):
