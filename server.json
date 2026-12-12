@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.removezero-ai/removezero-mcp-server",
+  "description": "Zero-dependency MCP server and CLI for the RemoveZero background removal API (e-commerce and passport presets, POD defringe, 2D EDT sticker outline, and 4x6 print sheets).",
+  "repository": {
+    "url": "https://github.com/RemoveZero-AI/removezero-mcp-server",
+    "source": "github"
+  },
+  "websiteUrl": "https://removezero.com/api-docs",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@removezero/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "REMOVEZERO_API_KEY",
+          "description": "RemoveZero API key (create at https://removezero.com/account/api-tokens)",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
