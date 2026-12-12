@@ -2,7 +2,7 @@
   "name": "@removezero/mcp-server",
   "mcpName": "io.github.removezero-ai/removezero-mcp-server",
   "version": "1.0.0",
-  "description": "Zero-dependency MCP server and CLI for RemoveZero background removal API (30 free full-res images/month across web tools, Batch, and API; e-commerce presets, POD defringe, 2D EDT outline, and 4x6 print sheets).",
+  "description": "Zero-dependency MCP server and CLI for the RemoveZero background removal API (e-commerce and passport presets, POD defringe, 2D EDT sticker outline, and 4x6 print sheets).",
   "type": "module",
   "license": "MIT",
   "homepage": "https://removezero.com/api-docs",

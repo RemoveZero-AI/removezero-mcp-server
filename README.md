@@ -1,10 +1,16 @@
 # `@removezero/mcp-server`
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/RemoveZero-AI/removezero-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/RemoveZero-AI/removezero-mcp-server)
+
 Zero-dependency **Model Context Protocol (MCP) server + CLI** for the [RemoveZero](https://removezero.com) Background Removal API.
 
-- **Unified Free Pool**: Verified accounts include **30 free images/month** shared across web single-image tools, Batch (up to 15 images/run), and REST API (no daily cap, original resolution, no watermark, no credit card required) at `https://removezero.com/account/api-keys`.
-- **Zero-cost post-processing built into the API**: E-commerce & passport `preset` shortcuts, POD edge `defringe`, anti-aliased 2D EDT sticker `outline`, and `4x6_300dpi` passport print sheets.
+- **Unified Account Access**: Create an API key from an email-verified account at `https://removezero.com/account/api-keys` to share your allowance across single-image web tools, Batch, and the server-side REST API (original resolution, transparent PNG/WebP or solid color backgrounds, no watermark; see current plans at [removezero.com/pricing](https://removezero.com/pricing)).
+- **Built-in post-processing without extra image charges**: E-commerce and ID/passport `preset` shortcuts, POD edge `defringe`, anti-aliased 2D EDT sticker `outline`, and `4x6_300dpi` passport print sheets.
 - **Zero runtime dependencies**: Pure Node.js 20+ (`fetch` + `stdio` JSON-RPC 2.0).
+
+## Glama Listing & Online Inspector
+
+Inspect tools, maintenance status, and test this server online via MCP Inspector on the [RemoveZero MCP server Glama listing](https://glama.ai/mcp/servers/RemoveZero-AI/removezero-mcp-server) or [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
@@ -69,11 +75,46 @@ npx -y @removezero/mcp-server cut portrait.jpg --preset us_passport --print-shee
 
 ---
 
-## 4. Available Presets
+## 4. Available Presets & `input.output` Schema
 
-- **E-commerce**: `amazon`, `ebay`, `walmart`, `shopify`, `etsy`, `google_merchant`, `tiktok_shop`, `woocommerce`
-- **Passport / ID**: `us_passport`, `eu_passport`, `cn_passport`, `in_passport`
-- **Ratios**: `square_1600`, `portrait_4_5`, `portrait_3_4`, `landscape_16_9`
+Canonical API docs: `https://removezero.com/api-docs` | OpenAPI 3.1: `https://removezero.com/openapi.json`
+
+- **Endpoints**:
+  - `POST https://removezero.com/api/v1/remove-background` (sync by default; add `Prefer: respond-async` for async `202 Accepted`)
+  - `GET https://removezero.com/api/v1/requests/{id}` (poll async jobs)
+  - `GET https://removezero.com/api/v1/quota` (check current plan, remaining quota, and reset timestamp)
+- **Required `POST` Headers** (server-side only; browser `Origin` requests return `403 ORIGIN_DENIED`):
+  - `Authorization: Bearer <REMOVEZERO_API_KEY>`
+  - `Content-Type: application/json`
+  - `Idempotency-Key: <1-128 ASCII chars>`
+- **Request Body (`input.output` is optional)**:
+
+```json
+{
+  "input": {
+    "image_base64": "<standard Base64 JPG/PNG/WebP without data:image/... prefix>",
+    "output": {
+      "preset": "amazon",
+      "format": "jpeg",
+      "background": "#ffffff",
+      "width": 2000,
+      "height": 2000,
+      "padding_ratio": 0.075,
+      "fit": "subject",
+      "quality": 85,
+      "defringe": 0,
+      "clear_faint_pixels": false,
+      "outline_width": 0,
+      "outline_color": "#ffffff",
+      "print_sheet": "4x6_300dpi"
+    }
+  }
+}
+```
+
+- **E-commerce Presets**: `amazon`, `ebay`, `walmart`, `shopify`, `etsy`, `google_merchant`, `tiktok_shop`, `woocommerce`
+- **Passport / ID Presets**: `us_passport`, `eu_passport`, `eu_uk_jp_passport`, `cn_passport`, `in_passport`
+- **Ratio Presets**: `square_1600`, `portrait_4_5`, `portrait_3_4`, `landscape_16_9`
 
 ---
 
