@@ -1,0 +1,21 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - removezeroApiKey
+    properties:
+      removezeroApiKey:
+        type: string
+        title: RemoveZero API Key
+        description: API key from https://removezero.com/account/api-tokens
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'github:RemoveZero-AI/removezero-mcp-server'],
+      env: {
+        REMOVEZERO_API_KEY: config.removezeroApiKey
+      }
+    })
+  exampleConfig:
+    removezeroApiKey: rz_live_your_api_key_here
