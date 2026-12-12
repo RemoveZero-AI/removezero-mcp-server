@@ -12,7 +12,7 @@ function getConfig(overrides = {}) {
   const apiKey = overrides.apiKey || process.env.REMOVEZERO_API_KEY || "";
   const baseUrl = (overrides.baseUrl || process.env.REMOVEZERO_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
   if (!apiKey) {
-    throw new Error("REMOVEZERO_API_KEY is required. Create a free API key (30 full-res images/month) at https://removezero.com/account/api-keys");
+    throw new Error("REMOVEZERO_API_KEY is required. Create an API key at https://removezero.com/account/api-keys (docs: https://removezero.com/api-docs)");
   }
   return { apiKey, baseUrl };
 }
