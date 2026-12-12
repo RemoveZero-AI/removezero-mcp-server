@@ -1,5 +1,7 @@
 # `@removezero/mcp-server`
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-removezero-ai-removezero-mcp-server-b00bc18f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-removezero-ai-removezero-mcp-server-b00bc18f)
+
 [![Glama MCP Server](https://glama.ai/mcp/servers/RemoveZero-AI/removezero-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/RemoveZero-AI/removezero-mcp-server)
 
 Zero-dependency **Model Context Protocol (MCP) server + CLI** for the [RemoveZero](https://removezero.com) Background Removal API.
